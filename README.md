@@ -74,3 +74,19 @@ Educational demo, not financial advice. Testnet fills, latency and
 liquidity differ from live markets; a strategy that works on the
 testnet may not work live. Do not risk money you cannot afford to
 lose.
+
+
+## Safety & risk controls
+
+- **Testnet only, by construction:** the API base URL is hard-coded to the Binance futures testnet, so the bot cannot place orders on mainnet.
+- **Dry-run by default:** without `--live` it only logs the orders it would place — no keys required, nothing is sent.
+- **Small, fixed risk per trade:** 0.001 BTC size, 1x leverage, stop-loss 1% and take-profit 2% from entry.
+- **Keys stay out of the repo:** testnet keys are read from environment variables; a real `.env` is git-ignored and only `.env.example` (names, no values) is committed.
+
+## Tech stack
+
+Python 3 · `requests` (the only dependency) · Binance USDT-M futures testnet REST API
+
+## License
+
+MIT — see [LICENSE](LICENSE).
